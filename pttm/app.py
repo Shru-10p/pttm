@@ -1,11 +1,13 @@
 import json
 import os
 from textual.app import App, ComposeResult
-from textual.widgets import Header, TabbedContent, TabPane, Label, Input
+from textual.binding import Binding
+from textual.widgets import Header, TabbedContent, TabPane, Label, Input, Tab, Tabs
 from pttm.config import load_config, save_config
 from pttm.widgets.dashboard import Dashboard
 from pttm.widgets.settings_tab import SettingsTab
-from pttm.widgets.shortcuts_screen import ShortcutsScreen
+from pttm.widgets.analytics_tab import AnalyticsTab
+from pttm.widgets.shortcuts_screen import ShortcutsTab
 from pttm.widgets.timer_widget import TimerWidget
 from pttm.widgets.task_list_widget import TaskListWidget
 
@@ -25,7 +27,9 @@ class PomodoroApp(App):
         ("g", "set_mode_short", "Short Break"),
         ("b", "set_mode_long", "Long Break"),
         ("t", "focus_todo_input", "Focus Todo"),
-        ("ctrl+p", "toggle_shortcuts", "Shortcuts"),
+        ("h", "focus_settings", "Settings"),
+        ("p", "toggle_shortcuts", "Shortcuts"),
+        ("a", "focus_analytics", "Analytics"),
         ("escape", "focus_tab_bar", "Focus Tab Bar"),
     ]
 
@@ -54,8 +58,20 @@ class PomodoroApp(App):
                 yield TimerWidget()
             with TabPane("Tasks", id="tasks-tab"):
                 yield TaskListWidget()
-            with TabPane("Settings", id="settings-tab"):
+            with TabPane("Analytics", id="analytics-tab"):
+                yield AnalyticsTab()
+            with TabPane("Settings", id="settings-tab", classes="right-tab"):
                 yield SettingsTab()
+            with TabPane("Shortcuts", id="shortcuts-tab", classes="right-tab"):
+                yield ShortcutsTab()
+
+    def on_mount(self) -> None:
+        tabs = self.query_one(TabbedContent).query_one(Tabs)
+        for tab in tabs.query(Tab):
+            if tab.id in ("--content-tab-settings-tab", "--content-tab-shortcuts-tab"):
+                tab.add_class("right-tab")
+            if tab.id == "--content-tab-settings-tab":
+                tab.add_class("settings-right-tab")
 
     def action_toggle_timer(self) -> None:
         try:
@@ -109,17 +125,29 @@ class PomodoroApp(App):
         except Exception:
             pass
 
+    def action_focus_settings(self) -> None:
+        try:
+            self.query_one(TabbedContent).active = "settings-tab"
+        except Exception:
+            pass
+
+    def action_focus_analytics(self) -> None:
+        try:
+            self.query_one(TabbedContent).active = "analytics-tab"
+        except Exception:
+            pass
+
     def action_toggle_shortcuts(self) -> None:
-        if isinstance(self.screen, ShortcutsScreen):
-            self.pop_screen()
-        else:
-            self.push_screen(ShortcutsScreen())
+        try:
+            self.query_one(TabbedContent).active = "shortcuts-tab"
+        except Exception:
+            pass
 
     def action_focus_tab_bar(self) -> None:
         """Focus the tab bar when in the Tasks or Settings tab."""
         try:
             tabbed = self.query_one(TabbedContent)
-            if tabbed.active in ("tasks-tab", "settings-tab"):
+            if tabbed.active in ("tasks-tab", "settings-tab", "analytics-tab", "shortcuts-tab"):
                 from textual.widgets import Tabs
                 tabbed.query_one(Tabs).focus()
         except Exception:
@@ -181,6 +209,12 @@ class PomodoroApp(App):
             timer_widget.reset_timer_to_mode()
             # Reflect any change to long_break_interval in the pip display
             timer_widget.refresh_session_display()
+        except Exception:
+            pass
+
+    def refresh_analytics(self) -> None:
+        try:
+            self.query_one(AnalyticsTab).refresh_analytics()
         except Exception:
             pass
 

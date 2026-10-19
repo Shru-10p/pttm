@@ -42,6 +42,18 @@ Tab.--active {
     text-style: bold;
 }
 
+Tabs Tab.right-tab {
+    dock: right;
+}
+
+Tabs Tab.settings-right-tab {
+    margin-right: 11;
+}
+
+Tabs Tab.shortcuts-analytics-tab {
+    margin-right: 22;
+}
+
 /* Dashboard Columns */
 Dashboard {
     width: 100%;
@@ -448,17 +460,10 @@ TaskItem.active-task:focus {
     margin-top: 1;
 }
 
-/* Keyboard Shortcuts Overlay Styling */
-ShortcutsScreen {
-    align: center middle;
-    background: rgba(0, 0, 0, 0.7);
-}
-
+/* Keyboard Shortcuts Tab Styling */
 #shortcuts-dialog {
-    width: 90%;
-    max-width: 80;
-    height: 90%;
-    max-height: 28;
+    width: 100%;
+    height: 1fr;
     background: #181825;
     border: double #cba6f7;
     padding: 1 2;
@@ -494,4 +499,37 @@ ShortcutsScreen {
     width: 100%;
     color: #a6adc8;
     margin-top: 1;
+}
+
+/* Analytics Styling */
+#analytics-scroll {
+    background: #181825;
+    border: double #cba6f7;
+    padding: 1 2;
+    height: 1fr;
+}
+
+#analytics-title {
+    text-align: center;
+    width: 100%;
+    height: 1;
+    color: #cba6f7;
+    text-style: bold;
+    margin-bottom: 1;
+}
+
+#analytics-overview, #analytics-daily, #analytics-hourly {
+    width: 100%;
+    color: #cdd6f4;
+    background: #1e1e2e;
+    padding: 1 2;
+}
+
+.analytics-section-title {
+    width: 100%;
+    height: 1;
+    color: #f5c2e7;
+    text-style: bold;
+    margin-top: 1;
+    margin-bottom: 1;
 }

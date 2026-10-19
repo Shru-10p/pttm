@@ -10,6 +10,7 @@ PTTM is a terminal-based Pomodoro app built with [Textual](https://textual.textu
 - Persistent configuration stored as JSON
 - Keyboard shortcuts for all timer and task actions
 - In-app settings tab for adjusting timing values
+- Analytics tab with lifetime, daily, weekly, monthly, and hourly focus statistics
 - **Auto-start next timer** — optionally begin the next timer automatically when the current one ends
 - Full keyboard navigation in the Tasks and Settings tabs (arrow keys, Escape)
 
@@ -57,8 +58,10 @@ pttm
 | `g` | Switch to Short Break mode |
 | `b` | Switch to Long Break mode |
 | `t` | Focus the new task input |
-| `Ctrl+P` | Show / hide the shortcuts overlay |
-| `Esc` | Focus the tab bar (from Tasks or Settings tab) |
+| `h` | Open the Settings tab |
+| `p` | Open the Shortcuts tab |
+| `a` | Open the Analytics tab |
+| `Esc` | Focus the tab bar (from a non-Timer tab) |
 
 ### Tasks tab
 
@@ -99,7 +102,32 @@ pttm
 | Sessions before long break | 4 | How many focus sessions before a long break |
 | Auto-start next session | Off | Automatically begin the next timer when the current one ends |
 
-The config also persists the completed focus session count and all task data across launches.
+The config also persists the completed focus session count, focus-session history, and all task data across launches. Existing lifetime counts are preserved, but date-based analytics begin when timestamped history is recorded. The Analytics tab shows the current local day, Monday-to-Sunday week, calendar month, a seven-day daily trend, and the current day grouped by hour.
+
+## Build and publish
+
+Build the wheel and source archive locally before publishing:
+
+```bash
+python -m pip install --upgrade build twine
+python -m build
+python -m twine check dist/*
+```
+
+Install the built wheel with pipx for a local release check:
+
+```bash
+pipx install dist/pttm-0.4.0-py3-none-any.whl
+pttm
+```
+
+After verifying the wheel, publish the contents of `dist/` with:
+
+```bash
+python -m twine upload dist/*
+```
+
+The generated `dist/`, `build/`, and `*.egg-info/` files are release artifacts and are ignored by Git.
 
 ## Audio
 

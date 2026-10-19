@@ -19,6 +19,8 @@ DEFAULT_CONFIG = {
         "auto_start_next": False
     },
     "completed_focus_sessions": 0,
+    "analytics_legacy_total": 0,
+    "focus_session_history": [],
     "tasks": [
         {"id": "1", "title": "Task 1", "completed": True, "pomodoros": 1},
         {"id": "2", "title": "Task 2", "completed": False, "pomodoros": 0},
@@ -38,6 +40,10 @@ def load_config():
                     config["tasks"] = DEFAULT_CONFIG["tasks"]
                 if "completed_focus_sessions" not in config:
                     config["completed_focus_sessions"] = 0
+                if "analytics_legacy_total" not in config:
+                    config["analytics_legacy_total"] = config["completed_focus_sessions"]
+                if "focus_session_history" not in config or not isinstance(config["focus_session_history"], list):
+                    config["focus_session_history"] = []
                 if "auto_start_next" not in config["settings"]:
                     config["settings"]["auto_start_next"] = False
                 return config

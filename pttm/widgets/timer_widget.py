@@ -2,6 +2,7 @@ from textual.widget import Widget
 from textual.app import ComposeResult
 from textual.widgets import Label, Static
 from textual.reactive import reactive
+from pttm.analytics import make_event
 from pttm.clock import make_clock_ascii
 from pttm.config import save_config
 from pttm.sound import play_ding
@@ -78,9 +79,13 @@ class TimerWidget(Widget):
     def transition_to_next(self, auto_start: bool = False) -> None:
         play_ding()
         if self.mode == "Focus":
+            focus_minutes = self.app.config["settings"].get("focus_time", 25) # type: ignore
+            history = self.app.config.setdefault("focus_session_history", []) # type: ignore
+            history.append(make_event(int(focus_minutes)))
             self.completed_focus_sessions += 1
             self.app.config["completed_focus_sessions"] = self.completed_focus_sessions #type: ignore
             save_config(self.app.config) #type: ignore
+            self.app.refresh_analytics() # type: ignore
 
             self.refresh_session_display()
 
