@@ -74,13 +74,13 @@ class SettingsTab(Widget):
 
                 status_label = self.query_one("#settings-status", Label)
                 status_label.update("[OK] Settings saved successfully!")
-                status_label.styles.color = "#a6e3a1"
+                status_label.styles.color = "#00ff00"
 
                 self.app.on_settings_updated() #type: ignore
             except ValueError as e:
                 status_label = self.query_one("#settings-status", Label)
                 status_label.update(f"[Error] {str(e)}")
-                status_label.styles.color = "#f38ba8"
+                status_label.styles.color = "#ff0000"
 
     def on_key(self, event: events.Key) -> None:
         """Navigate between settings fields with Up / Down arrows."""

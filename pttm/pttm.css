@@ -1,44 +1,44 @@
 /* App wide styling */
 Screen {
-    background: #11111b; /* deep obsidian navy */
+    background: #272727;
     min-width: 80;
     min-height: 24;
 }
 
 /* Tabs */
 TabbedContent {
-    background: #11111b;
+    background: #272727;
     height: 1fr;
 }
 
 TabPane {
     padding: 1 1;
-    background: #11111b;
+    background: #272727;
     height: 1fr;
 }
 
 Tabs {
-    background: #1e1e2e;
-    color: #cdd6f4;
+    background: #1c1c1c;
+    color: #d4aa7d;
 }
 
 Tabs:focus {
-    background: #313244;
+    background: #272727;
 }
 
 Tab {
-    background: #1e1e2e;
-    color: #a6adc8;
+    background: #1c1c1c;
+    color: #aaaaaa;
 }
 
 Tab:hover {
-    background: #313244;
-    color: #f5c2e7;
+    background: #272727;
+    color: #69aaff;
 }
 
 Tab.--active {
-    background: #11111b;
-    color: #cba6f7;
+    background: #272727;
+    color: #ffffff;
     text-style: bold;
 }
 
@@ -63,8 +63,8 @@ Dashboard {
 
 /* Timer Widget Styling */
 TimerWidget {
-    background: #181825;
-    border: double #cba6f7;
+    background: #272727;
+    border: double #d4aa7d;
     border-title-align: center;
     border-title-style: bold;
     padding: 1 2;
@@ -80,7 +80,7 @@ TimerWidget {
     text-align: center;
     width: 100%;
     height: 1;
-    color: #f5c2e7;
+    color: #69aaff;
     text-style: bold;
     margin-bottom: 1;
 }
@@ -89,7 +89,7 @@ TimerWidget {
     text-align: center;
     width: 100%;
     height: 1;
-    color: #a6adc8;
+    color: #aaaaaa;
     margin-bottom: 1;
 }
 
@@ -97,17 +97,17 @@ TimerWidget {
     width: 100%;
     height: 9;
     content-align: center middle;
-    color: #cba6f7;
+    color: #ffffff;
     text-style: bold;
-    background: #1e1e2e;
-    border: solid #313244;
+    background: #1c1c1c;
+    border: solid #555555;
     margin-bottom: 1;
     padding: 1 1;
 }
 
 .timer-clock-active {
-    color: #f9e2af !important;
-    border: solid #f9e2af !important;
+    color: #83ff78 !important;
+    border: solid #83ff78 !important;
 }
 
 #timer-controls {
@@ -123,7 +123,7 @@ TimerWidget {
     border: none;
     height: 1;
     padding: 0;
-    color: #cdd6f4;
+    color: #ffffff;
 }
 
 #start-btn {
@@ -139,7 +139,7 @@ TimerWidget {
 }
 
 #timer-controls Button:hover, #timer-controls Button:focus {
-    color: #f5c2e7;
+    color: #69aaff;
     text-style: underline bold;
 }
 
@@ -156,7 +156,7 @@ TimerWidget {
     border: none;
     height: 1;
     padding: 0;
-    color: #cdd6f4;
+    color: #ffffff;
 }
 
 #mode-focus-btn {
@@ -172,7 +172,7 @@ TimerWidget {
 }
 
 #manual-modes Button:hover, #manual-modes Button:focus {
-    color: #f5c2e7;
+    color: #69aaff;
     text-style: underline bold;
 }
 
@@ -180,7 +180,7 @@ TimerWidget {
     text-align: center;
     width: 100%;
     height: 1;
-    color: #f9e2af;
+    color: #ffffff;
     text-style: bold;
 }
 
@@ -190,13 +190,19 @@ TimerWidget {
 }
 
 /* Todo Panel Styling */
+TabPane#tasks-tab {
+    align: center middle;
+}
+
 TaskListWidget {
-    background: #181825;
-    border: double #cba6f7;
+    background: #272727;
+    border: double #d4aa7d;
     padding: 1 1;
-    width: 1fr;
+    width: 70%;
+    max-width: 80;
     min-width: 38;
-    height: 1fr;
+    height: auto;
+    max-height: 1fr;
     layout: vertical;
 }
 
@@ -204,7 +210,7 @@ TaskListWidget {
     text-align: center;
     width: 100%;
     height: 1;
-    color: #cba6f7;
+    color: #ffe77e;
     text-style: bold;
     margin-bottom: 1;
 }
@@ -218,13 +224,13 @@ TaskListWidget {
 
 #new-task-input {
     width: 1fr;
-    background: #1e1e2e;
-    color: #cdd6f4;
-    border: solid #313244;
+    background: #1c1c1c;
+    color: #ffffff;
+    border: solid #555555;
 }
 
 #new-task-input:focus {
-    border: solid #cba6f7;
+    border: solid #d4aa7d;
 }
 
 #add-task-btn {
@@ -233,18 +239,19 @@ TaskListWidget {
     height: 3;
     width: auto;
     padding: 0 1;
-    color: #cba6f7;
+    color: #ffffff;
     margin-left: 1;
 }
 
 #add-task-btn:hover, #add-task-btn:focus {
-    color: #f5c2e7;
+    color: #69aaff;
     text-style: underline bold;
 }
 
 #tasks-container {
     width: 100%;
-    height: 1fr;
+    height: auto;
+    max-height: 1fr;
     border: none;
 }
 
@@ -256,28 +263,28 @@ TaskItem {
     height: 3;
     margin-bottom: 1;
     padding: 0 1;
-    background: #1e1e2e;
-    border: solid #313244;
+    background: #1c1c1c;
+    border: solid #555555;
 }
 
 TaskItem:hover {
-    background: #313244;
+    background: #555555;
 }
 
 TaskItem.active-task {
-    background: #45475a;
-    border: double #f9e2af;
+    background: #333333;
+    border: double #ffff00;
 }
 
 .task-title {
     width: 1fr;
     margin: 0 1;
-    color: #cdd6f4;
+    color: #ffe77e;
 }
 
 .task-title.completed {
     text-style: strike;
-    color: #585b70;
+    color: #777777;
 }
 
 .task-edit-input {
@@ -285,15 +292,15 @@ TaskItem.active-task {
     margin: 0 1;
     height: 1;
     border: none;
-    background: #313244;
-    color: #cdd6f4;
+    background: #555555;
+    color: #ffffff;
     padding: 0 1;
 }
 
 .task-pomo {
     width: auto;
     margin-right: 1;
-    color: #f38ba8;
+    color: #7ee0af;
 }
 
 /* Sleek Text Link Button Styling */
@@ -308,16 +315,16 @@ TaskItem.active-task {
 
 .task-check-btn {
     width: 3;
-    color: #89b4fa;
+    color: #0000ff;
     text-style: bold;
 }
 
 .task-check-btn:hover, .task-check-btn:focus {
-    color: #b4befe;
+    color: #5555ff;
 }
 
 .task-edit-btn {
-    color: #a6e3a1;
+    color: #00ff00;
     margin-left: 1;
     width: 6;
 }
@@ -327,7 +334,7 @@ TaskItem.active-task {
 }
 
 .task-save-btn {
-    color: #a6e3a1;
+    color: #00ff00;
     margin-left: 1;
     width: 6;
 }
@@ -337,7 +344,7 @@ TaskItem.active-task {
 }
 
 .task-select-btn {
-    color: #cdd6f4;
+    color: #ffffff;
     margin-left: 1;
     width: 10;
 }
@@ -347,12 +354,12 @@ TaskItem.active-task {
 }
 
 TaskItem.active-task .task-select-btn {
-    color: #fab387;
+    color: #ffff00;
     text-style: bold;
 }
 
 .task-delete-btn {
-    color: #f38ba8;
+    color: #ff0000;
     margin-left: 1;
     width: 5;
 }
@@ -362,12 +369,17 @@ TaskItem.active-task .task-select-btn {
 }
 
 /* Settings Styling */
-#settings-form {
-    background: #181825;
-    border: double #cba6f7;
-    padding: 2 4;
-    max-width: 1fr;
+SettingsTab {
     align: center middle;
+}
+
+#settings-form {
+    background: #272727;
+    border: double #d4aa7d;
+    padding: 2 4;
+    width: 70%;
+    max-width: 80;
+    height: auto;
     margin: 2 4;
 }
 
@@ -375,7 +387,7 @@ TaskItem.active-task .task-select-btn {
     text-align: center;
     width: 100%;
     height: 1;
-    color: #cba6f7;
+    color: #ffe77e;
     text-style: bold;
     margin-bottom: 2;
 }
@@ -389,18 +401,18 @@ TaskItem.active-task .task-select-btn {
 
 .settings-label {
     width: 30;
-    color: #cdd6f4;
+    color: #ffffff;
 }
 
 #settings-form Input {
     width: 1fr;
-    background: #1e1e2e;
-    color: #cdd6f4;
-    border: solid #313244;
+    background: #1c1c1c;
+    color: #ffffff;
+    border: solid #555555;
 }
 
 #settings-form Input:focus {
-    border: solid #cba6f7;
+    border: solid #ffffff;
 }
 
 .settings-row-switch {
@@ -414,7 +426,7 @@ TaskItem.active-task .task-select-btn {
 }
 
 #settings-form Switch.-on .switch--slider {
-    color: #cba6f7;
+    color: #ffffff;
 }
 
 #save-settings-btn {
@@ -424,12 +436,12 @@ TaskItem.active-task .task-select-btn {
     height: 1;
     width: auto;
     padding: 0;
-    color: #cba6f7;
+    color: #ff8bec;
     text-style: bold;
 }
 
 #save-settings-btn:hover, #save-settings-btn:focus {
-    color: #f5c2e7;
+    color: #69aaff;
     text-style: underline bold;
 }
 
@@ -443,29 +455,34 @@ TaskItem.active-task .task-select-btn {
 
 /* Focused Task Items & Todo Help */
 TaskItem:focus {
-    background: #313244;
-    border: solid #cba6f7;
+    background: #555555;
+    border: solid #d4aa7d;
 }
 
 TaskItem.active-task:focus {
-    background: #585b70;
-    border: double #f9e2af;
+    background: #777777;
+    border: double #ffff00;
 }
 
 #todo-help {
     text-align: center;
     width: 100%;
     height: 1;
-    color: #a6adc8;
+    color: #aaaaaa;
     margin-top: 1;
 }
 
 /* Keyboard Shortcuts Tab Styling */
+ShortcutsTab {
+    align: center middle;
+}
+
 #shortcuts-dialog {
-    width: 100%;
+    width: 70%;
+    max-width: 80;
     height: 1fr;
-    background: #181825;
-    border: double #cba6f7;
+    background: #272727;
+    border: double #d4aa7d;
     padding: 1 2;
 }
 
@@ -473,7 +490,7 @@ TaskItem.active-task:focus {
     text-align: center;
     width: 100%;
     height: 1;
-    color: #cba6f7;
+    color: #ffe77e;
     text-style: bold;
     margin-bottom: 1;
 }
@@ -485,27 +502,33 @@ TaskItem.active-task:focus {
 }
 
 .section-header {
-    color: #f5c2e7;
+    color: #69aaff;
     margin-top: 1;
     text-style: bold;
 }
 
 .shortcut-entry {
-    color: #cdd6f4;
+    color: #ffffff;
 }
 
 #shortcuts-close-btn {
     text-align: center;
     width: 100%;
-    color: #a6adc8;
+    color: #aaaaaa;
     margin-top: 1;
 }
 
 /* Analytics Styling */
+AnalyticsTab {
+    align: center middle;
+}
+
 #analytics-scroll {
-    background: #181825;
-    border: double #cba6f7;
+    background: #272727;
+    border: double #d4aa7d;
     padding: 1 2;
+    width: 80%;
+    max-width: 100;
     height: 1fr;
 }
 
@@ -513,22 +536,22 @@ TaskItem.active-task:focus {
     text-align: center;
     width: 100%;
     height: 1;
-    color: #cba6f7;
+    color: #ffe77e;
     text-style: bold;
     margin-bottom: 1;
 }
 
 #analytics-overview, #analytics-daily, #analytics-hourly {
     width: 100%;
-    color: #cdd6f4;
-    background: #1e1e2e;
+    color: #ffffff;
+    background: #1c1c1c;
     padding: 1 2;
 }
 
 .analytics-section-title {
     width: 100%;
     height: 1;
-    color: #f5c2e7;
+    color: #69aaff;
     text-style: bold;
     margin-top: 1;
     margin-bottom: 1;

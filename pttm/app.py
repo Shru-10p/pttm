@@ -177,7 +177,7 @@ class PomodoroApp(App):
                         break
 
             if active_task:
-                active_label.update(f"Active Task: [bold #f9e2af]{active_task['title']}[/bold #f9e2af]")
+                active_label.update(f"Active Task: [bold #ffff00]{active_task['title']}[/bold #ffff00]")
                 timer_widget.query_one("#timer-clock").add_class("timer-clock-active")
             else:
                 active_label.update("No active task selected")

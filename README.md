@@ -104,7 +104,7 @@ pttm
 
 The config also persists the completed focus session count, focus-session history, and all task data across launches. Existing lifetime counts are preserved, but date-based analytics begin when timestamped history is recorded. The Analytics tab shows the current local day, Monday-to-Sunday week, calendar month, a seven-day daily trend, and the current day grouped by hour.
 
-## Build and publish
+<!-- ## Build and publish
 
 Build the wheel and source archive locally before publishing:
 
@@ -127,7 +127,7 @@ After verifying the wheel, publish the contents of `dist/` with:
 python -m twine upload dist/*
 ```
 
-The generated `dist/`, `build/`, and `*.egg-info/` files are release artifacts and are ignored by Git.
+The generated `dist/`, `build/`, and `*.egg-info/` files are release artifacts and are ignored by Git. -->
 
 ## Audio
 
