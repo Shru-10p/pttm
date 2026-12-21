@@ -37,6 +37,7 @@ class TimerWidget(Widget):
         # Force initial display updates
         self.watch_mode(self.mode)
         self.watch_time_remaining(self.time_remaining)
+        self.watch_is_running(self.is_running)
         self.refresh_session_display()
 
     def watch_mode(self, mode: str) -> None:
@@ -59,6 +60,13 @@ class TimerWidget(Widget):
             self.query_one("#timer-clock", Static).update(make_clock_ascii(seconds))
         except Exception:
             pass
+        if seconds <= 60:
+            self.add_class("timer-alert")
+        else:
+            self.remove_class("timer-alert")
+
+    def watch_is_running(self, is_running: bool) -> None:
+        self.set_class(not is_running, "is-paused")
 
     def tick(self) -> None:
         if self.is_running:
@@ -123,9 +131,9 @@ class TimerWidget(Widget):
         """Update the session-count label with pip-style interval progress and total."""
         try:
             done, total = self.interval_progress()
-            pips = ("● " * done) + ("○ " * (total - done))
+            pips = f"\\[{'|' * done}{'.' * (total - done)}]"
             grand_total = self.completed_focus_sessions
-            label_text = f"{pips.strip()}  {done} / {total}  ({grand_total} total)"
+            label_text = f"{pips}  {done} / {total}  ({grand_total} total)"
             self.query_one("#session-count-display", Label).update(label_text)
         except Exception:
             pass

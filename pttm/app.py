@@ -2,7 +2,7 @@ import json
 import os
 from textual.app import App, ComposeResult
 from textual.binding import Binding
-from textual.widgets import Header, TabbedContent, TabPane, Label, Input, Tab, Tabs
+from textual.widgets import Footer, Header, TabbedContent, TabPane, Label, Tab, Tabs
 from pttm.config import load_config, save_config
 from pttm.widgets.dashboard import Dashboard
 from pttm.widgets.settings_tab import SettingsTab
@@ -26,7 +26,7 @@ class PomodoroApp(App):
         ("f", "set_mode_focus", "Focus Mode"),
         ("g", "set_mode_short", "Short Break"),
         ("b", "set_mode_long", "Long Break"),
-        ("t", "focus_todo_input", "Focus Todo"),
+        ("t", "go_to_todo", "Todo Tab"),
         ("h", "focus_settings", "Settings"),
         ("p", "toggle_shortcuts", "Shortcuts"),
         ("a", "focus_analytics", "Analytics"),
@@ -52,7 +52,7 @@ class PomodoroApp(App):
         self.active_task_id = None
 
     def compose(self) -> ComposeResult:
-        # yield Header(show_clock=True)
+        yield Header(show_clock=True)
         with TabbedContent(initial="timer-tab"):
             with TabPane("Timer", id="timer-tab"):
                 yield TimerWidget()
@@ -64,6 +64,7 @@ class PomodoroApp(App):
                 yield SettingsTab()
             with TabPane("Shortcuts", id="shortcuts-tab", classes="right-tab"):
                 yield ShortcutsTab()
+        # yield Footer(show_command_palette=False, compact=True)
 
     def on_mount(self) -> None:
         tabs = self.query_one(TabbedContent).query_one(Tabs)
@@ -118,10 +119,10 @@ class PomodoroApp(App):
         except Exception:
             pass
 
-    def action_focus_todo_input(self) -> None:
+    def action_go_to_todo(self) -> None:
         try:
-            input_box = self.query_one("#new-task-input", Input)
-            input_box.focus()
+            self.query_one(TabbedContent).active = "tasks-tab"
+            self.action_focus_tab_bar()
         except Exception:
             pass
 
@@ -177,7 +178,7 @@ class PomodoroApp(App):
                         break
 
             if active_task:
-                active_label.update(f"Active Task: [bold #ffff00]{active_task['title']}[/bold #ffff00]")
+                active_label.update(f"Active Task: [bold #50FA7B]{active_task['title']}[/bold #50FA7B]")
                 timer_widget.query_one("#timer-clock").add_class("timer-clock-active")
             else:
                 active_label.update("No active task selected")

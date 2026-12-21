@@ -10,14 +10,14 @@ PTTM is a terminal-based Pomodoro app built with [Textual](https://textual.textu
 - Persistent configuration stored as JSON
 - Keyboard shortcuts for all timer and task actions
 - In-app settings tab for adjusting timing values
-- Analytics tab with lifetime, daily, weekly, monthly, and hourly focus statistics
+- Analytics tab with lifetime, today, weekly, and monthly focus time, plus a seven-day daily trend
 - **Auto-start next timer** — optionally begin the next timer automatically when the current one ends
 - Full keyboard navigation in the Tasks and Settings tabs (arrow keys, Escape)
 
 ## Requirements
 
 - Python 3.10 or newer
-- `aplay` (ALSA/PipeWire) for audio — pre-installed on most Linux desktops
+- Optional: `aplay` (ALSA/PipeWire) for audio playback on Linux. The app still runs without it, but timer sounds are disabled.
 
 ## Installation
 
@@ -57,7 +57,7 @@ pttm
 | `f` | Switch to Focus mode |
 | `g` | Switch to Short Break mode |
 | `b` | Switch to Long Break mode |
-| `t` | Focus the new task input |
+| `t` | Open the Tasks tab |
 | `h` | Open the Settings tab |
 | `p` | Open the Shortcuts tab |
 | `a` | Open the Analytics tab |
@@ -102,7 +102,7 @@ pttm
 | Sessions before long break | 4 | How many focus sessions before a long break |
 | Auto-start next session | Off | Automatically begin the next timer when the current one ends |
 
-The config also persists the completed focus session count, focus-session history, and all task data across launches. Existing lifetime counts are preserved, but date-based analytics begin when timestamped history is recorded. The Analytics tab shows the current local day, Monday-to-Sunday week, calendar month, a seven-day daily trend, and the current day grouped by hour.
+The config persists the completed focus session count, timestamped focus-session history, and task data across launches. Analytics totals use timestamped history; older configs may retain a lifetime session count without having the history needed to calculate focus-time totals. The Analytics tab shows lifetime focus time, the current local day, Monday-to-Sunday week, calendar month, and a seven-day daily trend.
 
 <!-- ## Build and publish
 
@@ -114,10 +114,10 @@ python -m build
 python -m twine check dist/*
 ```
 
-Install the built wheel with pipx for a local release check:
+Install the built wheel with pipx for a local release check: (NOT necessary)
 
 ```bash
-pipx install dist/pttm-0.4.0-py3-none-any.whl
+pipx install dist/pttm-0.4.x-py3-none-any.whl
 pttm
 ```
 

@@ -7,7 +7,7 @@ from textual.containers import VerticalScroll
 from textual.widget import Widget
 from textual.widgets import Label, Static
 
-from pttm.analytics import summarize
+from pttm.analytics import AnalyticsSummary, summarize
 
 
 class AnalyticsTab(Widget):
@@ -16,10 +16,8 @@ class AnalyticsTab(Widget):
         with VerticalScroll(id="analytics-scroll"):
             yield Label("FOCUS ANALYTICS", id="analytics-title")
             yield Static(id="analytics-overview")
-            yield Label("LAST 7 DAYS", classes="analytics-section-title")
+            yield Label("FOCUS TIME - LAST 7 DAYS", classes="analytics-section-title")
             yield Static(id="analytics-daily")
-            yield Label("TODAY", classes="analytics-section-title")
-            yield Static(id="analytics-hourly")
 
     def on_mount(self) -> None:
         self.refresh_analytics()
@@ -28,9 +26,6 @@ class AnalyticsTab(Widget):
         summary = summarize(self.app.config)  # type: ignore
         self.query_one("#analytics-overview", Static).update(self._overview_text(summary))
         self.query_one("#analytics-daily", Static).update(self._daily_text(summary["daily_series"]))
-        self.query_one("#analytics-hourly", Static).update(
-            self._hourly_text(summary["hourly_distribution"])
-        )
 
     @staticmethod
     def _format_minutes(minutes: int) -> str:
@@ -39,70 +34,64 @@ class AnalyticsTab(Widget):
             return f"{hours}h {remaining:02d}m"
         return f"{remaining}m"
 
-    def _overview_text(self, summary: dict[str, object]) -> str:
-        today_count, today_minutes = summary["today"]  # type: ignore
-        week_count, week_minutes = summary["week"]  # type: ignore
-        month_count, month_minutes = summary["month"]  # type: ignore
-        today_color = "#56c596" if today_count > 0 else "#205072"
+    def _overview_text(self, summary: AnalyticsSummary) -> str:
+        today_minutes = summary["today_minutes"]
+        week_minutes = summary["week_minutes"]
+        month_minutes = summary["month_minutes"]
         return "\n".join(
             (
-                "Period       Pomodoros  Focus time",
-                "-----------  ---------  ----------",
-                f"Lifetime     {summary['lifetime_count']:>9}  {self._format_minutes(summary['tracked_lifetime_minutes']):>10}", # type: ignore
-                f"[bold {today_color}]Today        {today_count:>9}  {self._format_minutes(today_minutes):>10}[/bold {today_color}]",
-                f"This week    {week_count:>9}  {self._format_minutes(week_minutes):>10}",
-                f"This month   {month_count:>9}  {self._format_minutes(month_minutes):>10}",
+                "[bold #282A36 on #69FF94] Period       Focus time [/bold #282A36 on #69FF94]",
+                "-----------  ----------",
+                f"Lifetime     {self._format_minutes(summary['lifetime_minutes']):>10}",
+                f"[bold #50FA7B]Today        {self._format_minutes(today_minutes):>10}[/bold #50FA7B]",
+                f"This week    {self._format_minutes(week_minutes):>10}",
+                f"This month   {self._format_minutes(month_minutes):>10}",
             )
         )
 
     @staticmethod
     def _colored_bar(
-        count: int,
+        minutes: int,
         segments: int,
-        segments_per_session: int,
-        sessions_per_stage: int,
+        minutes_per_segment: int,
+        minutes_per_stage: int,
         colors: tuple[str, ...] | None = None,
     ) -> str:
-        count = max(count, 0)
-        filled = min(segments_per_session * count, segments)
-        colors = colors or ("#205072", "#329d9c", "#56c596", "#7be495", "#cff4d2")
+        minutes = max(minutes, 0)
+        filled = min((minutes + minutes_per_segment - 1) // minutes_per_segment, segments)
+        colors = colors or ("#50FA7B", "#8BE9FD", "#BD93F9", "#F1FA8C", "#FF5555")
         colored_segments: list[str] = []
         remaining = filled
+        stage = 0
 
-        for stage, color in enumerate(colors):
-            sessions_in_stage = max(count - stage * sessions_per_stage, 0)
-            if stage < len(colors) - 1:
-                sessions_in_stage = min(sessions_in_stage, sessions_per_stage)
-            stage_segments = sessions_in_stage * segments_per_session
+        while remaining:
+            color = colors[stage % len(colors)]
+            minutes_in_stage = max(minutes - stage * minutes_per_stage, 0)
+            minutes_in_stage = min(minutes_in_stage, minutes_per_stage)
+            stage_segments = (
+                minutes_in_stage + minutes_per_segment - 1
+            ) // minutes_per_segment
             stage_segments = min(stage_segments, remaining)
             if stage_segments:
                 colored_segments.append(f"[bold {color}]{'|' * stage_segments}[/bold {color}]")
                 remaining -= stage_segments
+            stage += 1
 
         return "".join(colored_segments) + " " * (segments - filled)
 
     @staticmethod
-    def _day_bar(count: int, segments: int = 50) -> str:
-        return AnalyticsTab._colored_bar(count, segments, segments_per_session=5, sessions_per_stage=2)
-
-    @staticmethod
-    def _hour_bar(count: int, segments: int = 48) -> str:
+    def _day_bar(minutes: int, segments: int = 50) -> str:
         return AnalyticsTab._colored_bar(
-            count,
+            minutes,
             segments,
-            segments_per_session=16,
-            sessions_per_stage=1,
-            colors=("#205072", "#56c596", "#cff4d2"),
+            minutes_per_segment=5,
+            minutes_per_stage=20,
+            colors=("#50FA7B", "#8BE9FD", "#BD93F9", "#F1FA8C", "#FF5555"),
         )
+
 
     def _daily_text(self, series: list[tuple[date, int]]) -> str:
         return "\n".join(
-            f"{day.strftime('%a %d')}: \\[{self._day_bar(count)}] {count}"
-            for day, count in series
-        )
-
-    def _hourly_text(self, distribution: list[tuple[int, int]]) -> str:
-        return "\n".join(
-            f"{hour:02d}:00: \\[{self._hour_bar(count)}] {count}"
-            for hour, count in distribution
+            f"{day.strftime('%a %d')}: \\[{self._day_bar(minutes)}] {self._format_minutes(minutes)}"
+            for day, minutes in series
         )

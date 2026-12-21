@@ -60,7 +60,7 @@ class SettingsTab(Widget):
                 interval = int(self.query_one("#setting-interval", Input).value)
                 auto_start = self.query_one("#setting-auto-start", Switch).value
 
-                if focus_time <= 0 or short_break <= 0 or long_break <= 0 or interval <= 0:
+                if focus_time < 0 or short_break < 0 or long_break < 0 or interval < 0:
                     raise ValueError("All values must be positive integers.")
 
                 self.app.config["settings"] = { #type: ignore
@@ -74,13 +74,13 @@ class SettingsTab(Widget):
 
                 status_label = self.query_one("#settings-status", Label)
                 status_label.update("[OK] Settings saved successfully!")
-                status_label.styles.color = "#00ff00"
+                status_label.styles.color = "#50FA7B"
 
                 self.app.on_settings_updated() #type: ignore
             except ValueError as e:
                 status_label = self.query_one("#settings-status", Label)
                 status_label.update(f"[Error] {str(e)}")
-                status_label.styles.color = "#ff0000"
+                status_label.styles.color = "#FF5555"
 
     def on_key(self, event: events.Key) -> None:
         """Navigate between settings fields with Up / Down arrows."""

@@ -18,7 +18,7 @@ class ShortcutsTab(Widget):
                 yield Label("  f                - Switch to Focus Session", classes="shortcut-entry")
                 yield Label("  g                - Switch to Short Break", classes="shortcut-entry")
                 yield Label("  b                - Switch to Long Break", classes="shortcut-entry")
-                yield Label("  t                - Focus Todo Creation Box", classes="shortcut-entry")
+                yield Label("  t                - Open Tasks tab", classes="shortcut-entry")
                 yield Label("  h                - Open Settings tab", classes="shortcut-entry")
                 yield Label("  Ctrl+p           - Open Shortcuts tab", classes="shortcut-entry")
                 yield Label("  Esc              - Focus the tab bar", classes="shortcut-entry")
